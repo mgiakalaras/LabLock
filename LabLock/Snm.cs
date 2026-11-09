@@ -130,12 +130,8 @@ namespace LabLock
             List<string> macs = new List<string>();
             try
             {
-                NetInfo net = NetConfig.Current();
-                if (net != null)
-                {
-                    if (net.Address.Length > 0) ips.Add(net.Address);
-                    if (net.Mac.Length > 0) macs.Add(net.Mac);
-                }
+                // every connected adapter (cable and Wi-Fi), the main one first
+                NetConfig.AllAddresses(ips, macs);
             }
             catch (Exception)
             {

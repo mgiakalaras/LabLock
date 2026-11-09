@@ -227,6 +227,40 @@ namespace LabLock
             return info;
         }
 
+        /// <summary>
+        /// The IPv4 addresses and MAC addresses of every connected wired or wireless adapter, the main one first.
+        /// School Network Manager uses them to find this PC, so a PC with both cable and Wi-Fi is still matched.
+        /// </summary>
+        public static void AllAddresses(List<string> ips, List<string> macs)
+        {
+            List<NetworkInterface> adapters = new List<NetworkInterface>();
+            NetworkInterface primary = PrimaryAdapter();
+            if (primary != null) adapters.Add(primary);
+            foreach (NetworkInterface adapter in NetworkInterface.GetAllNetworkInterfaces())
+            {
+                if (!IsCandidate(adapter) || LooksVirtual(adapter)) continue;
+                if (primary != null && adapter.Id == primary.Id) continue;
+                adapters.Add(adapter);
+            }
+
+            foreach (NetworkInterface adapter in adapters)
+            {
+                byte[] bytes = adapter.GetPhysicalAddress().GetAddressBytes();
+                if (bytes.Length == 6)
+                {
+                    string mac = BitConverter.ToString(bytes);
+                    if (!macs.Contains(mac)) macs.Add(mac);
+                }
+                foreach (UnicastIPAddressInformation unicast in adapter.GetIPProperties().UnicastAddresses)
+                {
+                    if (unicast.Address.AddressFamily != AddressFamily.InterNetwork) continue;
+                    string ip = unicast.Address.ToString();
+                    if (ip.StartsWith("169.254.", StringComparison.Ordinal)) continue;   // no DHCP answer: useless to SNM
+                    if (!ips.Contains(ip)) ips.Add(ip);
+                }
+            }
+        }
+
         // ------------------------------------------------------------------ netsh helpers
 
         private static void Netsh(string arguments, string what)
