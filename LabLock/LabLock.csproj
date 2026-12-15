@@ -49,6 +49,9 @@
     <Compile Include="Blocklist.cs" />
     <Compile Include="Computer.cs" />
     <Compile Include="Guard.cs" />
+    <Compile Include="GuardBook.cs" />
+    <Compile Include="MainForm.Guard.cs" />
+    <Compile Include="Teleporter.cs" />
     <Compile Include="Health.cs" />
     <Compile Include="Lang.cs" />
     <Compile Include="Logo.cs" />

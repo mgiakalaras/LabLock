@@ -199,6 +199,7 @@ namespace LabLock
             inner.BorderStyle = BorderStyle.None;
             inner.GotFocus += OnInnerFocusChanged;
             inner.LostFocus += OnInnerFocusChanged;
+            inner.TextChanged += delegate(object sender, EventArgs e) { OnTextChanged(e); };
             Controls.Add(inner);
 
             Size = new Size(160, 28);

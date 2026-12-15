@@ -391,9 +391,14 @@ namespace LabLock
             return label;
         }
 
-        public GuardNotice(GuardConfig guardConfig, string foundKeyword, string imagePath)
+        private readonly bool preview;
+
+        /// <param name="isPreview">From the Browser guard page: Esc or a click closes it at once.</param>
+        public GuardNotice(GuardConfig guardConfig, string foundKeyword, string imagePath, bool isPreview)
         {
             config = guardConfig;
+            preview = isPreview;
+            mayClose = isPreview;
             keyword = foundKeyword;
             left = config.Seconds;
 
@@ -453,6 +458,17 @@ namespace LabLock
 
             timer.Interval = 1000;
             timer.Tick += OnTick;
+            if (preview)
+            {
+                Click += delegate(object sender, EventArgs e) { Close(); };
+                card.Click += delegate(object sender, EventArgs e) { Close(); };
+            }
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (preview && e.KeyCode == Keys.Escape) Close();
         }
 
         protected override void OnShown(EventArgs e)
@@ -598,7 +614,7 @@ namespace LabLock
                     try
                     {
                         string image = Path.Combine(Path.GetDirectoryName(configPath), GuardConfig.ImageName);
-                        using (GuardNotice notice = new GuardNotice(config, keyword, image))
+                        using (GuardNotice notice = new GuardNotice(config, keyword, image, false))
                         {
                             notice.ShowDialog();
                         }
@@ -749,7 +765,7 @@ namespace LabLock
             Id = Catalog.IdBrowserGuard;
             Group = Catalog.GroupBrowsers;
             Title = "Browser guard: close the browser when a blocked word is searched";
-            Hint = "When the student searches for or opens something whose title holds a word of LabLock-guard.txt, a full-screen notice counts down and the browser closes. Words, picture and message: Edit... > Browser guard. Pause it for a lesson from Veyon: LabLock.exe /guard-pause.";
+            Hint = "When the student searches for or opens something whose title holds one of the guard's words, a full-screen notice counts down and the browser closes. Words, picture and message: the Browser guard page. Pause it for a lesson from Veyon: LabLock.exe /guard-pause.";
             DefaultOn = false;
             NeedsStudent = true;
         }
@@ -789,7 +805,7 @@ namespace LabLock
             GuardConfig source = GuardConfig.Load(GuardConfig.FilePath);
             if (!File.Exists(GuardConfig.FilePath) || source.Keywords.Count == 0)
             {
-                throw new InvalidOperationException("LabLock-guard.txt has no keywords. Press Edit... > Browser guard and add some.");
+                throw new InvalidOperationException("The browser guard has no words. Open the Browser guard page, choose the words and press Save.");
             }
             LocalUser student = c.Student;
             if (student == null) throw new InvalidOperationException("Choose the student account first.");

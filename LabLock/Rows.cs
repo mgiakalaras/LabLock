@@ -60,6 +60,14 @@ namespace LabLock
         /// <summary>Raised when the mouse or the keyboard focus enters the row, so the window can show the hint.</summary>
         public event EventHandler HintWanted;
 
+        /// <summary>Raised when the user ticks or unticks the row (not when the program sets Checked).</summary>
+        public event EventHandler Toggled;
+
+        private void RaiseToggled()
+        {
+            if (Toggled != null) Toggled(this, EventArgs.Empty);
+        }
+
         public ListRow(bool withTickBox)
         {
             hasBox = withTickBox;
@@ -138,7 +146,11 @@ namespace LabLock
             base.OnMouseDown(e);
             if (!hasBox) return;
             Focus();
-            if (e.Button == MouseButtons.Left) Checked = !isChecked;
+            if (e.Button == MouseButtons.Left)
+            {
+                Checked = !isChecked;
+                RaiseToggled();
+            }
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
@@ -147,6 +159,7 @@ namespace LabLock
             if (hasBox && e.KeyCode == Keys.Space)
             {
                 Checked = !isChecked;
+                RaiseToggled();
                 e.Handled = true;
             }
         }

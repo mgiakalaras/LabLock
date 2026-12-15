@@ -26,14 +26,15 @@ namespace LabLock
         private const string RolePrimary = "primary";
 
         private const int PageLock = 0;
-        private const int PagePc = 1;
-        private const int PageBoards = 2;
-        private const int PageStartup = 3;
-        private const int PageHealth = 4;
-        private const int PageHelp = 5;
-        private const int PageAbout = 6;
-        private static readonly string[] PageNames = { "Lockdown", "This PC", "Boards", "Startup", "Health check", "Help", "About" };
-        private static readonly int[] PageNameWidths = { 104, 104, 96, 96, 128, 84, 84 };
+        private const int PageGuard = 1;
+        private const int PagePc = 2;
+        private const int PageBoards = 3;
+        private const int PageStartup = 4;
+        private const int PageHealth = 5;
+        private const int PageHelp = 6;
+        private const int PageAbout = 7;
+        private static readonly string[] PageNames = { "Lockdown", "Browser guard", "This PC", "Boards", "Startup", "Health check", "Help", "About" };
+        private static readonly int[] PageNameWidths = { 96, 116, 84, 72, 76, 112, 64, 72 };
 
         private const AnchorStyles AnchorAll = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         private const AnchorStyles AnchorTopWide = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -281,6 +282,7 @@ namespace LabLock
                 pages[i] = page;
             }
             BuildLockdownPage(pages[PageLock]);
+            BuildGuardPage(pages[PageGuard]);
             BuildPcPage(pages[PagePc]);
             BuildBoardsPage(pages[PageBoards]);
             BuildStartupPage(pages[PageStartup]);
@@ -301,9 +303,10 @@ namespace LabLock
                 pages[i].Visible = i == index;
                 navButtons[i].Selected = i == index;
             }
-            btnRefresh.Visible = index <= PageHealth;
+            btnRefresh.Visible = index <= PageHealth && index != PageGuard;
 
             if (!IsHandleCreated) return;   // the first page is filled in OnShown
+            if (index == PageGuard) LoadGuardPage();
             if (index == PagePc) LoadPcPage();
             if (index == PageBoards) ShowBoardState();
             if (index == PageStartup && !startupScanned) ScanStartup();
@@ -452,6 +455,7 @@ namespace LabLock
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
+            SaveGuardOnClose();
             SaveConfig();
             base.OnFormClosing(e);
         }

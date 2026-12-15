@@ -274,7 +274,7 @@ namespace LabLock
                     if (!states.TryGetValue(((Setting)row.Data).Id, out state)) state = "";
                     row.SetDetail(state, ListRow.KindOfState(state));
                 }
-                lblBlocklist.Text = L.T("Sites: ") + Blocklist.Load().Count + "  ·  " + L.T("Guard words: ") + GuardConfig.Load(GuardConfig.FilePath).Keywords.Count;
+                lblBlocklist.Text = L.T("Blocklist: ") + Blocklist.Load().Count + L.T(" game sites") + "  ·  " + L.T("Guard: ") + GuardConfig.Load(GuardConfig.FilePath).Keywords.Count;
             }
             catch (Exception ex)
             {
@@ -436,7 +436,7 @@ namespace LabLock
             }
             if (Has(ticked, Catalog.IdBrowserGuard) && (!File.Exists(GuardConfig.FilePath) || GuardConfig.Load(GuardConfig.FilePath).Keywords.Count == 0))
             {
-                return "The browser guard has no words. Press Edit... > Browser guard and add some.";
+                return "The browser guard has no words. Open the Browser guard page, choose the words and press Save.";
             }
             return null;
         }
@@ -767,55 +767,7 @@ namespace LabLock
             LoadAboutPicture();
         }
 
-        /// <summary>Edit... offers the two lists: the game sites blocklist and the words of the browser guard.</summary>
         private void OnEditBlocklistClick(object sender, EventArgs e)
-        {
-            ContextMenuStrip menu = new ContextMenuStrip();
-            menu.Items.Add(L.T("Game sites blocklist"), null, OnEditSitesClick);
-            menu.Items.Add(L.T("Browser guard: words and message"), null, OnEditGuardClick);
-            menu.Items.Add(L.T("Browser guard: picture..."), null, OnGuardPictureClick);
-            Control button = sender as Control;
-            if (button != null) menu.Show(button, new System.Drawing.Point(0, button.Height));
-            else menu.Show(Cursor.Position);
-        }
-
-        private void OnEditGuardClick(object sender, EventArgs e)
-        {
-            if (!GuardConfig.EnsureFile())
-            {
-                Tell("LabLock-guard.txt could not be created next to LabLock.exe (is the USB stick write-protected?).", MessageBoxIcon.Warning);
-                return;
-            }
-            try
-            {
-                Process.Start(Proc.SystemTool("notepad.exe"), "\"" + GuardConfig.FilePath + "\"");
-                lblHint.Text = L.T("Save the file in Notepad, then press Refresh. Apply the browser guard again to send the new words to this PC. The LabGuard generator page makes this file from the Pi-hole backup.");
-            }
-            catch (Exception ex)
-            {
-                Tell("Notepad could not be started: " + ex.Message, MessageBoxIcon.Warning);
-            }
-        }
-
-        private void OnGuardPictureClick(object sender, EventArgs e)
-        {
-            string file = BrowseForImage("Choose the picture shown above the guard's message");
-            if (file == null) return;
-            try
-            {
-                using (System.Drawing.Image image = System.Drawing.Image.FromFile(file))
-                {
-                    image.Save(GuardConfig.ImagePath, System.Drawing.Imaging.ImageFormat.Png);
-                }
-                lblHint.Text = L.T("The picture was saved as LabLock-guard.png next to LabLock.exe. Apply the browser guard again to send it to this PC.");
-            }
-            catch (Exception ex)
-            {
-                Tell("The picture could not be saved: " + ex.Message, MessageBoxIcon.Warning);
-            }
-        }
-
-        private void OnEditSitesClick(object sender, EventArgs e)
         {
             if (!Blocklist.EnsureFile())
             {
