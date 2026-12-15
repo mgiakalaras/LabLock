@@ -41,6 +41,9 @@ namespace LabLock
             string language = config.Get("language", "");
             L.Greek = language == "el" || (language != "en" && CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "el");
 
+            // The browser guard runs as the student (no admin rights), started by its scheduled task.
+            if (GuardRunner.Wanted(args)) return GuardRunner.Run(args);
+
             if (Headless.Wanted(args))
             {
                 if (!IsAdministrator())

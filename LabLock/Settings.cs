@@ -646,6 +646,7 @@ namespace LabLock
         public const string IdRemoting = "remoting";
         public const string IdWol = "wake-on-lan";
         public const string IdNightShutdown = "night-shutdown";
+        public const string IdBrowserGuard = "browser-guard";
 
         // Paths inside the student's own settings (HKEY_CURRENT_USER of the student).
         public const string PolExplorer = @"Software\Microsoft\Windows\CurrentVersion\Policies\Explorer";
@@ -813,6 +814,7 @@ namespace LabLock
 
             // ---- Browsers
             AddBrowserSettings(list);
+            list.Add(new BrowserGuardSetting());
 
             // ---- Whole computer
             list.Add(new BlocklistSetting());

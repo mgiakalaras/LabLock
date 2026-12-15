@@ -169,6 +169,8 @@ LabLock.exe is the whole program: the school image and the push script are insid
 
 LabLock.ini              your names, options, ticks, theme and language. Never a password.
 LabLock-blocklist.txt    the sites to block
+LabLock-guard.txt        the words and the notice of the browser guard
+LabLock-guard.png        only if you add one: the picture above the guard's notice
 LabLock-computers.csv    the record of PCs
 LabLock-log.txt          what was done, on which PC, and when
 LabLock-school.png       only if you put it there yourself: it replaces the built-in school image
@@ -291,6 +293,8 @@ School Network Manager
 
 LabLock.ini              ονόματα, επιλογές, τσεκ, θέμα και γλώσσα. Ποτέ κωδικός.
 LabLock-blocklist.txt    οι ιστότοποι προς αποκλεισμό
+LabLock-guard.txt        οι λέξεις και η ειδοποίηση της φύλαξης browser
+LabLock-guard.png        μόνο αν τη βάλεις εσύ: η εικόνα πάνω από την ειδοποίηση
 LabLock-computers.csv    το αρχείο των PC
 LabLock-log.txt          τι έγινε, σε ποιο PC και πότε
 LabLock-school.png       μόνο αν το βάλεις εσύ: αντικαθιστά την ενσωματωμένη εικόνα του σχολείου

@@ -532,7 +532,29 @@ namespace LabLock
             // ---- silent run
             "Silent run refused: LabLock was not started as administrator.", "Η αθόρυβη εκτέλεση απορρίφθηκε: το LabLock δεν ξεκίνησε ως διαχειριστής.",
             "Nothing to do: LabLock.ini has no ticked settings. Open LabLock once, tick what you want and close it.",
-                "Δεν υπάρχει κάτι να γίνει: το LabLock.ini δεν έχει τσεκαρισμένες ρυθμίσεις. Άνοιξε μία φορά το LabLock, τσέκαρε ό,τι θέλεις και κλείσ' το."
+                "Δεν υπάρχει κάτι να γίνει: το LabLock.ini δεν έχει τσεκαρισμένες ρυθμίσεις. Άνοιξε μία φορά το LabLock, τσέκαρε ό,τι θέλεις και κλείσ' το.",
+            // ---- browser guard
+            "Browser guard: close the browser when a blocked word is searched", "Φύλαξη browser: κλείνει ο browser όταν αναζητηθεί μπλοκαρισμένη λέξη",
+            "When the student searches for or opens something whose title holds a word of LabLock-guard.txt, a full-screen notice counts down and the browser closes. Words, picture and message: Edit... > Browser guard. Pause it for a lesson from Veyon: LabLock.exe /guard-pause.",
+                "Όταν ο μαθητής ψάχνει ή ανοίγει κάτι που ο τίτλος του έχει λέξη του LabLock-guard.txt, εμφανίζεται ειδοποίηση σε όλη την οθόνη με αντίστροφη μέτρηση και ο browser κλείνει. Λέξεις, εικόνα και μήνυμα: Αλλαγή... > Φύλαξη browser. Παύση για ένα μάθημα από το Veyon: LabLock.exe /guard-pause.",
+            "Game sites blocklist", "Λίστα αποκλεισμού ιστοτόπων",
+            "Browser guard: words and message", "Φύλαξη browser: λέξεις και μήνυμα",
+            "Browser guard: picture...", "Φύλαξη browser: εικόνα...",
+            "Sites: ", "Ιστότοποι: ",
+            "Guard words: ", "Λέξεις φύλαξης: ",
+            "The browser guard has no words. Press Edit... > Browser guard and add some.",
+                "Η φύλαξη browser δεν έχει λέξεις. Πάτησε Αλλαγή... > Φύλαξη browser και πρόσθεσε μερικές.",
+            "LabLock-guard.txt has no keywords. Press Edit... > Browser guard and add some.",
+                "Το LabLock-guard.txt δεν έχει λέξεις. Πάτησε Αλλαγή... > Φύλαξη browser και πρόσθεσε μερικές.",
+            "LabLock-guard.txt could not be created next to LabLock.exe (is the USB stick write-protected?).",
+                "Το LabLock-guard.txt δεν μπόρεσε να δημιουργηθεί δίπλα στο LabLock.exe (μήπως το USB είναι κλειδωμένο για εγγραφή;).",
+            "Save the file in Notepad, then press Refresh. Apply the browser guard again to send the new words to this PC. The LabGuard generator page makes this file from the Pi-hole backup.",
+                "Αποθήκευσε το αρχείο στο Σημειωματάριο και πάτησε Ανανέωση. Εφάρμοσε ξανά τη φύλαξη browser για να πάνε οι νέες λέξεις σε αυτό το PC. Η σελίδα LabGuard generator φτιάχνει αυτό το αρχείο από το backup του Pi-hole.",
+            "Choose the picture shown above the guard's message", "Διάλεξε την εικόνα που φαίνεται πάνω από το μήνυμα της φύλαξης",
+            "The picture was saved as LabLock-guard.png next to LabLock.exe. Apply the browser guard again to send it to this PC.",
+                "Η εικόνα αποθηκεύτηκε ως LabLock-guard.png δίπλα στο LabLock.exe. Εφάρμοσε ξανά τη φύλαξη browser για να πάει σε αυτό το PC.",
+            "Choose the student account first.", "Διάλεξε πρώτα τον λογαριασμό μαθητή.",
+            "Partly applied (files missing in Program Files)", "Εφαρμόστηκε εν μέρει (λείπουν αρχεία από το Program Files)"
         };
 
         /// <summary>Pieces of texts that are put together while the program runs.</summary>
@@ -543,6 +565,14 @@ namespace LabLock
             "UNDONE  ", "ΑΝΑΙΡΕΘΗΚΕ  ",
             "FAILED  ", "ΑΠΕΤΥΧΕ  ",
             "ERROR  ", "ΣΦΑΛΜΑ  ",
+            // the browser guard
+            "Browser guard: ", "Φύλαξη browser: ",
+            " words, for '", " λέξεις, για τον '",
+            "'. It starts when the student signs in.", "'. Ξεκινά όταν συνδεθεί ο μαθητής.",
+            " words, watches ", " λέξεις, για τον ",
+            " words)", " λέξεις)",
+            "Could not create the browser guard task", "Δεν δημιουργήθηκε η εργασία της φύλαξης browser",
+            "The picture could not be saved: ", "Η εικόνα δεν αποθηκεύτηκε: ",
             "Applying on ", "Εφαρμογή στο ",
             "Undoing on ", "Αναίρεση στο ",
             " (silent run) ----", " (αθόρυβη εκτέλεση) ----",

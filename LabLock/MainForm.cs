@@ -443,6 +443,7 @@ namespace LabLock
             ApplyTheme();   // once more, now that the scroll bars exist
             lblPc.Text = L.T("This PC: ") + ComputerName.Active + "      " + WindowsName();
             Blocklist.EnsureFile();
+            GuardConfig.EnsureFile();
             FillThisPc();
             ReloadUsers(config.Get("student", "Student"));
             RefreshStates();
