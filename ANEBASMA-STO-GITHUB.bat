@@ -44,7 +44,7 @@ if exist "%WORK%" rmdir /s /q "%WORK%"
 git clone --quiet "%REPO%" "%WORK%"
 if errorlevel 1 goto failed
 
-robocopy "%HERE%." "%WORK%" /MIR /XD .git .github bin obj .vs /XF LabLock.exe build-log.txt LabLock.ini LabLock-log.txt LabLock-computers.csv LabLock-veyon.csv LabLock-nethawk-machines.json LabLock-blocklist.txt *.zip /NFL /NDL /NJH /NJS /NP >nul
+robocopy "%HERE%." "%WORK%" /MIR /XD .git .github bin obj .vs /XF LabLock.exe build-log.txt LabLock.ini LabLock-log.txt LabLock-computers.csv LabLock-veyon.csv LabLock-nethawk-machines.json LabLock-blocklist.txt LabLock-guard.txt LabLock-guard.png *.zip /NFL /NDL /NJH /NJS /NP >nul
 if errorlevel 8 goto failed
 
 rem ---- το GitHub Action (χτίζει το LabLock.exe): από το ci\build.yml στη θέση που το θέλει το GitHub
